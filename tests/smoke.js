@@ -67,6 +67,29 @@ const rawgSrv = require('http').createServer((rq, rs) => {
   await prueba('login con clave errónea', async () => { igual((await req('POST', '/api/login', { username: 'admin', password: 'mal' })).s, 401); });
   await prueba('login correcto', async () => { const r = await req('POST', '/api/login', { username: 'admin', password: 'smoke-test-1' }); igual(r.s, 200); cierto(cookie, 'sin cookie'); });
   await prueba('/api/me', async () => { const r = await req('GET', '/api/me'); igual(r.s, 200); igual(r.j.username || (r.j.user && r.j.user.username), 'admin'); });
+  await prueba('recuperación: espera escrituras activas y rechaza nuevas hasta acabar', async () => {
+    const { EventEmitter } = require('events');
+    const { creaBarrera } = require(path.join(ROOT, 'lib/copias/barrera.js'));
+    const barrera = creaBarrera();
+    const respuesta = () => Object.assign(new EventEmitter(), { status(codigo) { this.codigo = codigo; return this; }, json(valor) { this.valor = valor; } });
+    const enCurso = respuesta();
+    barrera.middleware({ method: 'POST', path: '/api/notes' }, enCurso, () => {});
+    let fusionada = false;
+    const tarea = barrera.exclusiva(async () => { fusionada = true; await dormir(10); });
+    await dormir(0);
+    igual(fusionada, false, 'no debe fusionar antes de terminar una escritura');
+    const nueva = respuesta();
+    barrera.middleware({ method: 'PUT', path: '/dav/nota' }, nueva, () => { throw new Error('escritura aceptada durante recuperación'); });
+    igual(nueva.codigo, 503, 'escritura rechazada mientras se recupera');
+    enCurso.emit('finish');
+    await tarea;
+    igual(fusionada, true, 'fusión tras la escritura previa');
+    const despues = respuesta();
+    let aceptada = false;
+    barrera.middleware({ method: 'POST', path: '/api/notes' }, despues, () => { aceptada = true; });
+    igual(aceptada, true, 'las escrituras se reanudan');
+    despues.emit('finish');
+  });
 
   await prueba('archivos: crear carpeta y listar', async () => {
     cierto([200, 201].includes((await req('POST', '/api/mkdir', { path: '', name: 'Prueba' })).s), 'mkdir');

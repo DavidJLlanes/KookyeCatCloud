@@ -238,7 +238,8 @@ const marcadoresMod = createMarcadores({ express, sharp, userRoot, sendError, re
 const perfilMod = createPerfil({ express, multer, sharp, userRoot, usuarios: () => loadUsers(), sendError, registrarActividad, alCambiar: alCambiarContenido });
 const recordatoriosMod = createRecordatorios({ express, userRoot, sendError, registrarActividad, alCambiar: alCambiarContenido, calendar: calendarMod.core });
 // Avisos push (lib/push): leen de Pagos, Calendario, Contactos y Recordatorios, que se crean antes. Claves VAPID en <app>/vapid.json
-const pushMod = createPush({ express, userRoot, usuarios: () => loadUsers(), sendError, registrarActividad, alCambiar: alCambiarContenido, claveFile: path.join(APP_DIR, 'vapid.json'),
+const barreraRecuperacion = require('./lib/copias/barrera').creaBarrera();
+const pushMod = createPush({ express, userRoot, usuarios: () => loadUsers(), sendError, registrarActividad, alCambiar: alCambiarContenido, claveFile: path.join(APP_DIR, 'vapid.json'), escrituraProgramada: barreraRecuperacion.escrituraProgramada,
   fuentes: { pagos: pagosMod.core, calendario: calendarMod.core, contactos: contactsMod.core, recordatorios: recordatoriosMod.core } });
 // Módulos que aportan recuentos a la gamificación: todo módulo nuevo se añade aquí (ver CLAUDE.md)
 const codigoMod = createCodigo({ express, multer, ZipArchive, userRoot, sendError, registrarActividad, alCambiar: alCambiarContenido, valores: valoresMod.core });
@@ -364,6 +365,7 @@ root.set('trust proxy', 1); // detrás de Nginx: necesario para que req.ip sea l
 root.disable('x-powered-by');
 // Todas las rutas cuelgan de este router, que se monta en BASE_PATH (o en la raíz)
 const app = express.Router();
+app.use(barreraRecuperacion.middleware);
 // WebDAV va ANTES del analizador de JSON: un cliente que suba un .json con
 // Content-Type: application/json haría que express.json() se comiera el cuerpo
 // y el PUT escribiera un archivo vacío.
@@ -572,10 +574,12 @@ async function barridoUsuario(user) {
   await clipMod.core.caduca(user);
 }
 async function barridoPapeleras() {
-  for (const u of loadUsers()) {
-    try { await barridoUsuario({ username: u.username, role: u.role }); }
-    catch (err) { console.warn(`Barrido de papelera (${u.username}):`, err.message); }
-  }
+  await barreraRecuperacion.escrituraProgramada(async () => {
+    for (const u of loadUsers()) {
+      try { await barridoUsuario({ username: u.username, role: u.role }); }
+      catch (err) { console.warn(`Barrido de papelera (${u.username}):`, err.message); }
+    }
+  });
 }
 if (TRASH_SWEEP_HOURS > 0) {
   setTimeout(barridoPapeleras, 2 * 60 * 1000).unref();
@@ -620,7 +624,7 @@ app.use('/api/vinculos', auth, createVinculos({ express, prompts: promptsMod.cor
 app.use('/api/transferir', auth, transferMod.router);
 app.use('/api', createExportar({ express, auth, adminOnly, userRoot, dataRoot: DATA_ROOT, loadUsers, ZipArchive, registrarActividad, sendError }).router);
 // Copia de seguridad (solo administradores): rutas /api/admin/copias y programación diaria (ver lib/copias.js)
-const copiasMod = createCopias({ express, auth, adminOnly, sendError, registrarActividad, alCambiar: alCambiarContenido, dataRoot: DATA_ROOT, appDir: APP_DIR, copiasDir: COPIAS_DIR });
+const copiasMod = createCopias({ express, auth, adminOnly, sendError, registrarActividad, alCambiar: alCambiarContenido, dataRoot: DATA_ROOT, appDir: APP_DIR, copiasDir: COPIAS_DIR, barrera: barreraRecuperacion });
 app.use('/api/admin/copias', copiasMod.router);
 modulosConLogros.push(copiasMod);   // Copias a mano aportan recuentos a la gamificación (ver CLAUDE.md)
 // Rutas y conexiones entre módulos (lib/transversal)
