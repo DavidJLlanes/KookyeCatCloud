@@ -425,3 +425,9 @@ Comprobado sin hallazgos: las cuatro rutas nuevas exigen sesión; cuerpos rotos 
 
 Observaciones que no se cambian: «conservar» suelta el evento antes de borrar, así que si el borrado falla el evento queda suelto (sin pérdida de datos);
 restaurar de la papelera algo cuyo evento se conservó puede crear un evento duplicado.
+
+### Añadido (3-12-2026): recuperar una copia con nombres con ñ o tilde
+`recuperar.js` leía el listado de `tar` tal cual; con el idioma del sistema en POSIX (lo normal en un servicio, sin `LANG`), `tar` escribe
+`da\303\261ado` y la barra invertida hacía rechazar la copia entera («ruta o tipo de archivo no admitido»). Cualquier copia con un archivo con ñ o
+tilde no se podía recuperar. Ahora se lista con `--quoting-style=literal`, el error nombra la entrada que rechaza, y las pruebas arrancan la app
+con `LC_ALL=C` para que esto se compruebe siempre.
