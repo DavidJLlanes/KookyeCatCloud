@@ -320,8 +320,11 @@
         const payload = values();
         const snapshot = JSON.stringify(payload);
         if (snapshot === last || (!item.id && !title.textContent.trim() && !editor.textContent.trim())) break;
-        if (payload.contenido.length > 100000 || payload.tituloHtml.length > 8000 || title.textContent.length > 120) {
-          status.textContent = 'Nota demasiado larga';
+        // El título puede pasar de 120 caracteres (la lista solo muestra el principio); lo que pesa es su HTML, igual que el cuerpo
+        if (payload.tituloHtml.length > 8000 || payload.contenido.length > 100000) {
+          const delTitulo = payload.tituloHtml.length > 8000;
+          status.textContent = delTitulo ? 'Título demasiado largo' : 'Nota demasiado larga';
+          K.toast(delTitulo ? 'El título es demasiado largo: acórtalo o pasa parte al cuerpo de la nota' : 'La nota es demasiado larga: divídela en dos notas');
           ok = false;
           break;
         }

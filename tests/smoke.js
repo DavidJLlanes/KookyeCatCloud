@@ -788,7 +788,7 @@ const rawgSrv = require('http').createServer((rq, rs) => {
   // Módulos con sus propias pruebas (tests/modulos/<modulo>.js)
   process.env.__KCC_BASE = BASE; process.env.__KCC_COOKIE = cookie;
   const ctx = { req, prueba, igual, cierto, DATA, BASE, cookie: () => cookie, rawgMock };
-  for (const m of ['pagos', 'marcadores', 'sincronizados', 'perfil', 'push', 'bases', 'recordatorios', 'analisis', 'sesiones', 'transversal', 'explorador', 'prompts', 'calendario', 'seguridad', 'game', 'codigo', 'vault', 'enlaces', 'busqueda', 'ia', 'importar', 'documentos', 'redos', 'cabeceras', 'autenticacion', 'subidas', 'auditoria19', 'borrado-calendario', 'juegos-rawg']) await require('./modulos/' + m)(ctx);
+  for (const m of ['pagos', 'marcadores', 'sincronizados', 'perfil', 'push', 'bases', 'recordatorios', 'analisis', 'sesiones', 'transversal', 'explorador', 'prompts', 'calendario', 'seguridad', 'game', 'codigo', 'vault', 'enlaces', 'busqueda', 'ia', 'importar', 'documentos', 'redos', 'cabeceras', 'autenticacion', 'subidas', 'auditoria19', 'borrado-calendario', 'juegos-rawg', 'pizarra']) await require('./modulos/' + m)(ctx);
   await prueba('cierre de sesión', async () => { cierto((await req('POST', '/api/logout')).s < 400, 'logout'); });
 
   srv.kill(); rawgSrv.close();
