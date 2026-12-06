@@ -85,7 +85,7 @@
     document.addEventListener('keydown', (e) => {
       if ($('view-prompts').hidden || e.target.closest('input,textarea,select,[contenteditable]') || e.ctrlKey || e.metaKey) return;
       if (e.key === '/') { e.preventDefault(); si.focus(); }
-      else if (e.key === 'n' && !document.querySelector('.overlay')) { e.preventDefault(); openEditor(null); }
+      else if (e.key === 'n' && !document.querySelector('.overlay:not(.saliendo)')) { e.preventDefault(); openEditor(null); }
     });
     S.built = true;
   }

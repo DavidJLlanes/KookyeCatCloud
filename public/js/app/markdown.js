@@ -198,7 +198,7 @@ function showToast(msg) {
   host.textContent = '';
   host.appendChild(el('div', 'toast', msg));
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { host.textContent = ''; }, 3000);
+  toastTimer = setTimeout(() => { const t = host.firstElementChild; if (t && window.KccMov) KccMov.sale(t, 230); else host.textContent = ''; }, 3000);
 }
 
 async function errorOf(res, fallback) {

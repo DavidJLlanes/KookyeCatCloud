@@ -130,7 +130,7 @@ K.modal = function ({ title, sub, cls = '', content, actions = [], onClose, dism
     close(valor) {
       if (cerrado) return; cerrado = true;
       if (modal.contains(document.activeElement)) document.activeElement.blur();
-      overlay.remove();
+      if (window.KccMov) KccMov.sale(overlay); else overlay.remove();   // sale con animación (movimiento.js)
       const i = _pila.indexOf(h); if (i >= 0) _pila.splice(i, 1);
       if (foco) foco.cierra();                        // el foco vuelve a quien abrió el diálogo (kit-foco.js)
       if (K.atrasCierra) K.atrasCierra();             // y se libera la entrada del historial del gesto «atrás» (kit-atras.js)

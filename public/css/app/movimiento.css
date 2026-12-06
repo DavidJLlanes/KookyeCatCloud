@@ -1,0 +1,203 @@
+/* Movimiento premium de toda la aplicación (public/js/nucleo/movimiento.js lo activa y lo ajusta).
+   Reglas del sistema de movimiento:
+   · solo se anima transform y opacity (la GPU las compone: 60 fps sin recalcular la maqueta);
+   · los rebotes están dentro de los fotogramas (sobrepasan un poco y asientan), así valen para cualquier duración;
+   · --m-d es el «peso» del movimiento: 1 completo, 0 solo desvanecimientos (ajuste «Suaves» o «reducir movimiento» del sistema);
+   · el ajuste «Desactivadas» (data-mov="off") lo apaga todo.
+   Se carga el último: redefine los fotogramas de siempre (pop, riseIn, zoomIn, toastIn), así mejoran a la vez todas las secciones. */
+:root{
+  --spring:cubic-bezier(.34,1.56,.64,1);
+  --spring-soft:cubic-bezier(.3,1.25,.55,1);
+  --m-d:1;
+}
+:root[data-mov="suave"]{--m-d:0;--spring:cubic-bezier(.22,1,.36,1);--spring-soft:cubic-bezier(.22,1,.36,1);}
+@media (prefers-reduced-motion:reduce){:root:not([data-mov="full"]){--m-d:0;--spring:cubic-bezier(.22,1,.36,1);}}
+
+/* ---------- Fotogramas (sin fotograma final: termina en el estilo normal del elemento y no pisa hover ni transform propios) ---------- */
+@keyframes pop{
+  0%{opacity:0;transform:translate3d(0,calc(16px*var(--m-d)),0) scale(calc(1 - .05*var(--m-d)));}
+  60%{opacity:1;transform:translate3d(0,calc(-2px*var(--m-d)),0) scale(calc(1 + .012*var(--m-d)));}
+}
+@keyframes riseIn{
+  0%{opacity:0;transform:translate3d(0,calc(30px*var(--m-d)),0) scale(calc(1 - .07*var(--m-d)));}
+  55%{opacity:1;transform:translate3d(0,calc(-6px*var(--m-d)),0) scale(calc(1 + .018*var(--m-d)));}
+}
+@keyframes zoomIn{
+  0%{opacity:0;transform:scale(calc(1 - .1*var(--m-d)));}
+  60%{opacity:1;transform:scale(calc(1 + .02*var(--m-d)));}
+}
+@keyframes toastIn{
+  0%{opacity:0;transform:translate(-50%,calc(30px*var(--m-d))) scale(calc(1 - .1*var(--m-d)));}
+  55%{opacity:1;transform:translate(-50%,calc(-5px*var(--m-d))) scale(calc(1 + .03*var(--m-d)));}
+  100%{opacity:1;transform:translate(-50%,0) scale(1);}
+}
+@keyframes vistaBloque{
+  0%{opacity:0;transform:translate3d(calc(var(--m-x,0px)*var(--m-d)),calc(20px*var(--m-d)),0) scale(calc(1 - .02*var(--m-d)));}
+  65%{opacity:1;transform:translate3d(0,calc(-3px*var(--m-d)),0) scale(calc(1 + .004*var(--m-d)));}
+}
+@keyframes itemIn{
+  0%{opacity:0;transform:translate3d(0,calc(22px*var(--m-d)),0) scale(calc(1 - .06*var(--m-d)));}
+  62%{opacity:1;transform:translate3d(0,calc(-3px*var(--m-d)),0) scale(calc(1 + .012*var(--m-d)));}
+}
+@keyframes paneIn{
+  0%{opacity:0;transform:translate3d(0,calc(12px*var(--m-d)),0) scale(calc(1 - .015*var(--m-d)));}
+  60%{opacity:1;transform:translate3d(0,calc(-2px*var(--m-d)),0) scale(calc(1 + .004*var(--m-d)));}
+}
+@keyframes navBounce{
+  0%{transform:translateY(0) scale(.78);}
+  45%{transform:translateY(calc(-7px*var(--m-d))) scale(calc(1 + .3*var(--m-d)));}
+}
+@keyframes fadeOut{to{opacity:0;}}
+@keyframes modalOut{to{opacity:0;transform:translate3d(0,calc(14px*var(--m-d)),0) scale(calc(1 - .04*var(--m-d)));}}
+@keyframes toastOut{to{opacity:0;transform:translate(-50%,calc(16px*var(--m-d))) scale(calc(1 - .05*var(--m-d)));}}
+
+/* ---------- Cambio de sección: cada bloque de la pantalla entra en cascada, con la dirección de la pestaña elegida ---------- */
+main[id^="view-"].m-in:not(#view-map) > *{animation:vistaBloque .65s var(--ease) both;}
+main[id^="view-"].m-in:not(#view-map) > :nth-child(2){animation-delay:.05s;}
+main[id^="view-"].m-in:not(#view-map) > :nth-child(3){animation-delay:.1s;}
+main[id^="view-"].m-in:not(#view-map) > :nth-child(4){animation-delay:.15s;}
+main[id^="view-"].m-in:not(#view-map) > :nth-child(5){animation-delay:.2s;}
+main[id^="view-"].m-in:not(#view-map) > :nth-child(n+6){animation-delay:.25s;}
+/* Un panel que aparece (se quita su atributo hidden) */
+.m-pane{animation:paneIn .5s var(--ease) both;}
+/* Tarjetas y filas que llegan juntas: entran una tras otra */
+.m-item{animation:itemIn .65s var(--ease) both;animation-delay:calc(var(--i,0)*34ms);}
+
+/* ---------- Archivos y papelera: sus filas ya llevan «pop»; aquí se escalonan las primeras ---------- */
+#file-list .row:nth-child(2){animation-delay:0.048s;}
+#file-list .row:nth-child(3){animation-delay:0.072s;}
+#file-list .row:nth-child(4){animation-delay:0.096s;}
+#file-list .row:nth-child(5){animation-delay:0.12s;}
+#file-list .row:nth-child(6){animation-delay:0.144s;}
+#file-list .row:nth-child(7){animation-delay:0.168s;}
+#file-list .row:nth-child(8){animation-delay:0.192s;}
+#file-list .row:nth-child(9){animation-delay:0.216s;}
+#file-list .row:nth-child(10){animation-delay:0.24s;}
+#file-list .row:nth-child(11){animation-delay:0.264s;}
+#file-list .row:nth-child(12){animation-delay:0.288s;}
+#file-list .tile:nth-child(2){animation-delay:0.06s;}
+#file-list .tile:nth-child(3){animation-delay:0.09s;}
+#file-list .tile:nth-child(4){animation-delay:0.12s;}
+#file-list .tile:nth-child(5){animation-delay:0.15s;}
+#file-list .tile:nth-child(6){animation-delay:0.18s;}
+#file-list .tile:nth-child(7){animation-delay:0.21s;}
+#file-list .tile:nth-child(8){animation-delay:0.24s;}
+#file-list .tile:nth-child(9){animation-delay:0.27s;}
+#file-list .tile:nth-child(10){animation-delay:0.3s;}
+#file-list .tile:nth-child(11){animation-delay:0.33s;}
+#file-list .tile:nth-child(12){animation-delay:0.36s;}
+.trash-row:nth-child(2){animation-delay:0.048s;}
+.trash-row:nth-child(3){animation-delay:0.072s;}
+.trash-row:nth-child(4){animation-delay:0.096s;}
+.trash-row:nth-child(5){animation-delay:0.12s;}
+.trash-row:nth-child(6){animation-delay:0.144s;}
+.trash-row:nth-child(7){animation-delay:0.168s;}
+.trash-row:nth-child(8){animation-delay:0.192s;}
+.trash-row:nth-child(9){animation-delay:0.216s;}
+.trash-row:nth-child(10){animation-delay:0.24s;}
+.trash-row:nth-child(11){animation-delay:0.264s;}
+.trash-row:nth-child(12){animation-delay:0.288s;}
+
+/* ---------- Ventanas, hojas y avisos: entran con rebote y salen con suavidad ---------- */
+.overlay{animation:fade .26s var(--ease) both;}
+.overlay.saliendo{animation:fadeOut .2s var(--ease) both;pointer-events:none;}
+.overlay.saliendo .modal,.overlay.saliendo > *{animation:modalOut .2s var(--ease) both;}
+.toast.saliendo{animation:toastOut .22s var(--ease) both;}
+.modal .sheet button,.modal-actions .btn{animation:itemIn .5s var(--ease) both;}
+.modal .sheet button:nth-child(1){animation-delay:.04s;}.modal .sheet button:nth-child(2){animation-delay:.08s;}
+.modal .sheet button:nth-child(3){animation-delay:.12s;}.modal .sheet button:nth-child(4){animation-delay:.16s;}
+.modal .sheet button:nth-child(5){animation-delay:.2s;}.modal .sheet button:nth-child(n+6){animation-delay:.24s;}
+.modal-actions .btn{animation-delay:.1s;}.modal-actions .btn:nth-child(2){animation-delay:.16s;}
+
+/* ---------- Inicio de sesión ---------- */
+.login-box > :not(.login-logo){animation:itemIn .7s var(--ease) both;}
+.login-box > :nth-child(2){animation-delay:.08s;}.login-box > :nth-child(3){animation-delay:.14s;}
+.login-box > :nth-child(4){animation-delay:.2s;}.login-box > :nth-child(5){animation-delay:.26s;}
+.login-box > :nth-child(n+6){animation-delay:.32s;}
+
+/* ---------- Pestañas: el icono de la sección elegida rebota ---------- */
+/* Cada sección tiene su gesto propio al elegirla (barra de abajo y pestañas de escritorio); las no listadas rebotan */
+.tab.is-active svg,.mobilenav button.is-active svg{animation:navBounce .7s var(--ease);}
+.tab.is-active{animation:paneIn .45s var(--ease);}
+:is(.tab,.mobilenav button):is([data-view="files"],[data-view="colecciones"],[data-view="trash"],[data-view="enlaces"],[data-view="importar"]).is-active svg{animation:navSalto .8s var(--ease);}
+:is(.tab,.mobilenav button):is([data-view="notes"],[data-view="pizarra"],[data-view="documentos"],[data-view="prompts"],[data-view="codigo"],[data-view="bases"],[data-view="dibujos"]).is-active svg{animation:navEscribe .8s var(--ease);}
+:is(.tab,.mobilenav button):is([data-view="games"],[data-view="tetris"],[data-view="breakout"],[data-view="admin"],[data-view="cuenta"]).is-active svg{animation:navGira .9s var(--ease);}
+:is(.tab,.mobilenav button):is([data-view="recordatorios"],[data-view="calendar"],[data-view="marcadores"],[data-view="logros"]).is-active svg{animation:navCampana 1s var(--ease);transform-origin:50% 12%;}
+:is(.tab,.mobilenav button):is([data-view="buscar"],[data-view="map"]).is-active svg{animation:navLupa .85s var(--ease);}
+:is(.tab,.mobilenav button):is([data-view="shopping"],[data-view="pagos"],[data-view="contacts"],[data-view="clip"]).is-active svg{animation:navCarro .8s var(--ease);}
+:is(.tab,.mobilenav button)[data-view="vault"].is-active svg{animation:navCandado .7s var(--ease);}
+@keyframes navSalto{
+  0%{transform:translateY(0) scale(.85,1.15);}
+  30%{transform:translateY(calc(-12px*var(--m-d))) scale(calc(1 + .12*var(--m-d)),calc(1 - .06*var(--m-d)));}
+  55%{transform:translateY(0) scale(calc(1 + .18*var(--m-d)),calc(1 - .16*var(--m-d)));}
+  75%{transform:translateY(calc(-4px*var(--m-d))) scale(1);}
+}
+@keyframes navEscribe{
+  0%{transform:rotate(0) scale(.8);}
+  25%{transform:rotate(calc(-22deg*var(--m-d))) scale(calc(1 + .2*var(--m-d)));}
+  50%{transform:rotate(calc(14deg*var(--m-d))) scale(calc(1 + .15*var(--m-d)));}
+  75%{transform:rotate(calc(-6deg*var(--m-d))) scale(1.08);}
+}
+@keyframes navGira{
+  0%{transform:rotate(0) scale(.7);}
+  60%{transform:rotate(calc(380deg*var(--m-d))) scale(calc(1 + .25*var(--m-d)));}
+  100%{transform:rotate(calc(360deg*var(--m-d)));}
+}
+@keyframes navCampana{
+  0%{transform:rotate(0) scale(.85);}
+  15%{transform:rotate(calc(24deg*var(--m-d))) scale(1.2);}
+  35%{transform:rotate(calc(-20deg*var(--m-d))) scale(1.2);}
+  55%{transform:rotate(calc(13deg*var(--m-d))) scale(1.15);}
+  75%{transform:rotate(calc(-7deg*var(--m-d))) scale(1.1);}
+}
+@keyframes navLupa{
+  0%{transform:translate(0,0) scale(.7) rotate(0);}
+  35%{transform:translate(calc(-4px*var(--m-d)),calc(-4px*var(--m-d))) scale(calc(1 + .32*var(--m-d))) rotate(calc(-14deg*var(--m-d)));}
+  65%{transform:translate(calc(3px*var(--m-d)),calc(2px*var(--m-d))) scale(1.12) rotate(calc(8deg*var(--m-d)));}
+}
+@keyframes navCarro{
+  0%{transform:translateX(calc(-16px*var(--m-d))) scale(.8) rotate(calc(-12deg*var(--m-d)));opacity:.2;}
+  50%{transform:translateX(calc(5px*var(--m-d))) scale(1.2) rotate(calc(6deg*var(--m-d)));opacity:1;}
+  75%{transform:translateX(calc(-2px*var(--m-d))) scale(1.08) rotate(0);}
+}
+@keyframes navCandado{
+  0%{transform:scale(.8);}
+  20%{transform:translateX(calc(-5px*var(--m-d))) scale(1.2);}
+  40%{transform:translateX(calc(5px*var(--m-d))) scale(1.2);}
+  60%{transform:translateX(calc(-3px*var(--m-d))) scale(1.15);}
+  80%{transform:translateX(calc(2px*var(--m-d))) scale(1.1);}
+}
+
+/* Destello y halo de la sección activa: un anillo que se expande al elegirla, un resplandor suave que respira y una barrita que crece con rebote */
+.mobilenav button,.tab{position:relative;}
+.mobilenav button.is-active::before{content:'';position:absolute;left:50%;top:5px;width:38px;height:38px;margin-left:-19px;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--b1) 55%,transparent) 0%,color-mix(in srgb,var(--b2) 28%,transparent) 55%,transparent 72%);
+  pointer-events:none;z-index:-1;animation:navAnillo .75s var(--ease) both,navHalo 3.2s ease-in-out .75s infinite;}
+.mobilenav button.is-active::after{content:'';position:absolute;left:50%;bottom:2px;width:22px;height:3px;margin-left:-11px;border-radius:99px;
+  background:var(--brand);box-shadow:0 0 10px color-mix(in srgb,var(--b1) 80%,transparent);animation:navBarra .6s var(--spring) both;}
+.mobilenav button{isolation:isolate;}
+@keyframes navAnillo{
+  0%{opacity:0;transform:scale(.2);}
+  45%{opacity:1;transform:scale(calc(1 + .55*var(--m-d)));}
+  100%{opacity:.45;transform:scale(1);}
+}
+@keyframes navHalo{0%,100%{opacity:.45;transform:scale(1);}50%{opacity:.8;transform:scale(calc(1 + .12*var(--m-d)));}}
+@keyframes navBarra{0%{opacity:0;transform:scaleX(0);}100%{opacity:1;transform:scaleX(1);}}
+
+/* ---------- Interruptores: la bolita rebota ---------- */
+.k-switch .track{transition:background .3s var(--ease),border-color .3s var(--ease),box-shadow .3s;}
+.k-switch .track::after{transition:transform .55s var(--spring),box-shadow .3s;}
+.k-switch input:checked + .track{box-shadow:0 0 14px -2px color-mix(in srgb,var(--b1) 60%,transparent);}
+
+/* ---------- Detalles de pulido ---------- */
+.btn,.icon-btn,.tab,.mobilenav button{transition-timing-function:var(--ease);}
+.m-ajuste{display:flex;flex-wrap:wrap;gap:8px;}
+.m-ajuste .btn{flex:1 1 120px;}
+.m-ajuste .btn[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--accent-line);color:var(--accent-text);}
+.m-ayuda{margin:10px 0 0;font-size:calc(12.5px*var(--fs,1));color:var(--faint);}
+
+/* ---------- «Desactivadas»: sin animaciones ni transiciones (los estados finales se conservan) ---------- */
+:root[data-mov="off"] *,:root[data-mov="off"] *::before,:root[data-mov="off"] *::after{
+  animation-duration:.001ms !important;animation-delay:0s !important;animation-iteration-count:1 !important;
+  transition-duration:.001ms !important;transition-delay:0s !important;scroll-behavior:auto !important;}
+:root[data-mov="off"] .blob,:root[data-mov="off"] .login-logo{animation:none !important;}

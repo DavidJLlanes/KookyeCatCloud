@@ -250,7 +250,7 @@
     // Flechas para pasar al anterior/siguiente de la lista
     const nav = (e) => {
       if (!document.body.contains(root) || e.target.closest('input,textarea')) { if (!document.body.contains(root)) document.removeEventListener('keydown', nav); return; }
-      if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || idx < 0 || document.querySelectorAll('.overlay').length > 1) return;
+      if (!['ArrowLeft', 'ArrowRight'].includes(e.key) || idx < 0 || document.querySelectorAll('.overlay:not(.saliendo)').length > 1) return;
       const n = S.items[idx + (e.key === 'ArrowRight' ? 1 : -1)]; if (n) { m.close(); openDetail(n.id); }
     };
     document.addEventListener('keydown', nav);
