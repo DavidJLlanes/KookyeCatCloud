@@ -1,0 +1,53 @@
+/* Pack premium: fondo ligero, esqueletos, confeti, brillo del cursor, gesto de volver, estados vacíos y tipografía.
+   Solo se anima transform y opacity. Se carga después de movimiento.css. */
+
+/* Fondo: los degradados ya son suaves, el desenfoque de 60 px era el coste. Sin él la GPU no rasteriza capas enormes. */
+.blob{filter:none;}
+.blob.b1{width:60vw;height:60vw;} .blob.b2{width:52vw;height:52vw;} .blob.b3{width:50vw;height:50vw;}
+html.m-quieto .blob{animation-play-state:paused;}
+
+/* Tipografía */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;}
+h1,h2,h3,.card h3,.empty h3{text-wrap:balance;}
+p,.card-sub,.empty p{text-wrap:pretty;}
+.stat .n,.gm-ficha b,.st-kpi b,.gms-kpi strong,[data-cuenta],time,td,.meta,.size,.row .sub,.tile .sub{font-variant-numeric:tabular-nums;}
+h1,h2,.card h3{letter-spacing:-.01em;}
+
+/* Esqueletos de carga */
+.m-skel{display:grid;gap:12px;padding:6px 2px 14px;animation:fadeIn .2s both;}
+.m-skel.fuera{opacity:0;transition:opacity .18s;}
+.m-skel .f{display:flex;gap:12px;align-items:center;padding:12px;border-radius:var(--r);background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.06);}
+.m-skel .a{flex:0 0 40px;height:40px;border-radius:12px;}
+.m-skel .b{flex:1;display:grid;gap:8px;}
+.m-skel .b i{display:block;height:11px;border-radius:6px;width:var(--w,70%);}
+.m-skel .b i+i{width:calc(var(--w,70%) * .55);}
+.m-skel .a,.m-skel .b i{position:relative;overflow:hidden;background:rgba(255,255,255,.08);}
+.m-skel .a::after,.m-skel .b i::after{content:"";position:absolute;inset:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);animation:skelBrillo 1.25s ease-in-out infinite;}
+@keyframes skelBrillo{to{transform:translateX(100%);}}
+@keyframes fadeIn{from{opacity:0;}}
+:root[data-mov="off"] .m-skel .a::after,:root[data-mov="off"] .m-skel .b i::after{animation:none;}
+
+/* Confeti */
+.m-confeti{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;}
+.m-confeti i{position:absolute;width:8px;height:12px;border-radius:2px;will-change:transform,opacity;}
+
+/* Brillo que sigue al cursor */
+@media (hover:hover) and (pointer:fine){
+  :root[data-mov="full"] .card::before,:root[data-mov="full"] #file-list .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+    background:radial-gradient(220px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.09),transparent 70%);transition:opacity .25s;z-index:0;}
+  :root[data-mov="full"] .card:hover::before,:root[data-mov="full"] #file-list .tile:hover::before{opacity:1;}
+}
+
+/* Volver desde el borde */
+.m-atras{position:fixed;left:0;top:50%;z-index:9998;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;pointer-events:none;
+  background:rgba(30,34,48,.92);border:1px solid rgba(255,255,255,.18);color:#fff;font:calc(24px*var(--fs,1))/1 system-ui;opacity:0;box-shadow:0 6px 20px rgba(0,0,0,.35);}
+.m-atras.ok{background:var(--accent,#4f7cff);}
+
+/* Estados vacíos con vida: el icono flota y un halo respira detrás */
+.empty .em{position:relative;display:inline-grid;place-items:center;animation:vacioFlota 3.6s ease-in-out infinite;}
+.empty .em::before{content:"";position:absolute;inset:-14px;border-radius:50%;z-index:-1;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--accent,#4f7cff) 28%,transparent),transparent 70%);animation:vacioHalo 3.6s ease-in-out infinite;}
+@keyframes vacioFlota{50%{transform:translate3d(0,-7px,0) rotate(-2deg);}}
+@keyframes vacioHalo{50%{transform:scale(1.18);opacity:.55;}}
+:root[data-mov="off"] .empty .em,:root[data-mov="off"] .empty .em::before,:root[data-mov="suave"] .empty .em,:root[data-mov="suave"] .empty .em::before{animation:none;}

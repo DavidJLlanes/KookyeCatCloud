@@ -35,6 +35,7 @@
     let host = document.getElementById('gm-toast-host');
     if (!host) { host = el('div'); host.id = 'gm-toast-host'; document.body.appendChild(host); }
     host.textContent = '';
+    if (window.KccPrem && KccPrem.celebra) KccPrem.celebra(cls && /oro|nivel/.test(cls));
     const t = el('div', 'gm-toast ' + (cls || ''));
     const ic = el('div', 'gm-logro-ic'); ic.dataset.g = grupo || 'Especiales'; ic.style.setProperty('--c', tramo || '#f59e0b'); ic.appendChild(G.gi(icono || 'trophy'));
     const tx = el('div', 'gm-toast-tx'); tx.append(el('small', null, sub[0]), el('b', null, titulo), el('span', null, sub[1] || ''));
