@@ -110,5 +110,6 @@ Ideas y tareas por hacer en KookyeCatCloud. Marca con `[x]` lo que se vaya compl
 - [ ] Confeti al completar una lista de la compra: la compra no tiene lista de tareas que completar.
 - [ ] «Deshacer» solo cubre archivos; notas (borrado definitivo), contactos, prompts y pagos no tienen aún restauración inmediata.
 - [ ] Escritura optimista (marcar/guardar al instante y corregir si falla) y transición de tarjeta a ficha: cambios por módulo.
-- [ ] Splash de arranque con logo animado, hojas inferiores en móvil, precarga al acercar el dedo, escritura optimista y modo sin conexión de Notas/Calendario con indicador: sin hacer.
+- [ ] Precarga al acercar el dedo, escritura optimista y modo sin conexión de Notas/Calendario con indicador de sincronización: sin hacer.
+- [ ] Hojas inferiores: los selectores de fecha y los formularios con varios campos siguen como ventana.
 - [ ] Inicio no está en la gamificación (no guarda datos propios, solo muestra los de otros módulos).

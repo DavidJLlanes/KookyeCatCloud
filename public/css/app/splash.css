@@ -1,0 +1,23 @@
+/* Splash de arranque: el logo entra con un rebote, tres anillos laten detrás y una barra fina avanza. Se cierra solo
+   cuando la app está lista (js/nucleo/splash.js) y, si el script fallara, también por su cuenta a los 5 s. */
+#splash{position:fixed;inset:0;z-index:100000;display:grid;place-items:center;align-content:center;gap:22px;
+  background:radial-gradient(120% 90% at 50% 20%,#0a1226 0%,#04060b 55%,#020307 100%);color:#eef2ff;
+  animation:splashAuto .01s 5s forwards;}
+#splash.fuera{animation:splashFuera .5s cubic-bezier(.4,0,.2,1) forwards;pointer-events:none;}
+.sp-logo{position:relative;width:104px;height:104px;display:grid;place-items:center;}
+.sp-logo img{position:relative;width:88px;height:88px;border-radius:22px;box-shadow:0 14px 40px -8px rgba(47,107,255,.7);animation:spLogo .9s cubic-bezier(.34,1.56,.64,1) both;}
+.sp-logo i{position:absolute;inset:0;border-radius:30px;border:2px solid rgba(47,107,255,.55);opacity:0;animation:spAnillo 2.2s ease-out infinite;}
+.sp-logo i:nth-child(2){animation-delay:.55s;}.sp-logo i:nth-child(3){animation-delay:1.1s;}
+.sp-nombre{font:800 calc(26px*var(--fs,1))/1.1 var(--font-display,system-ui);letter-spacing:-.02em;animation:spTexto .7s .35s cubic-bezier(.22,1,.36,1) both;}
+.sp-nombre b{color:#5b8dff;font-weight:800;}
+.sp-barra{width:140px;height:3px;border-radius:99px;background:rgba(160,185,255,.14);overflow:hidden;animation:spTexto .6s .5s both;}
+.sp-barra::after{content:"";display:block;width:100%;height:100%;border-radius:inherit;background:linear-gradient(90deg,transparent,#2f6bff,#22d3ee,transparent);animation:spBarra 1.25s ease-in-out infinite;}
+@keyframes spLogo{0%{transform:scale(.3) rotate(-14deg);opacity:0;}60%{opacity:1;}}
+@keyframes spAnillo{0%{transform:scale(.8);opacity:.75;}100%{transform:scale(2.1);opacity:0;}}
+@keyframes spTexto{0%{transform:translate3d(0,14px,0);opacity:0;}}
+@keyframes spBarra{0%{transform:translateX(-100%);}100%{transform:translateX(100%);}}
+@keyframes splashFuera{to{opacity:0;transform:scale(1.04);visibility:hidden;}}
+@keyframes splashAuto{to{opacity:0;visibility:hidden;pointer-events:none;}}
+:root[data-mov="off"] #splash *,:root[data-mov="suave"] .sp-logo i{animation:none !important;}
+:root[data-mov="off"] #splash.fuera{animation-duration:.01s;}
+:root[data-mov="off"] .sp-logo img,:root[data-mov="off"] .sp-nombre,:root[data-mov="off"] .sp-barra{opacity:1;}

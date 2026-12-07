@@ -44,7 +44,7 @@
       caja.appendChild(el('p', 'k-faint cb-nota', 'Si lo desmarcas, se quedan en el calendario como eventos sueltos.'));
 
       K.modal({
-        title, sub: texto, content: caja, onClose: () => { if (!hecho) res(false); },
+        hoja: true, title, sub: texto, content: caja, onClose: () => { if (!hecho) res(false); },
         actions: [{ label: 'Cancelar' }, {
           label: ok, danger: true,
           onClick: async () => {

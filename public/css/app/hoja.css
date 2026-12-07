@@ -1,0 +1,21 @@
+/* Hojas inferiores (móvil). Las crea js/nucleo/hoja.js. Solo se anima transform y opacidad. */
+.k-sheet-agarre{display:none;}
+@keyframes sheetIn{0%{transform:translate3d(0,100%,0);}72%{transform:translate3d(0,-1.2%,0);}}
+@keyframes hojaOut{to{transform:translate3d(0,100%,0);}}
+@media (max-width:640px){
+  .k-sheet-agarre{display:block;width:44px;height:5px;border-radius:99px;margin:4px auto 14px;background:var(--line-2);position:relative;touch-action:none;cursor:grab;}
+  .k-sheet-agarre::after{content:"";position:absolute;inset:-14px -30px;}      /* zona táctil generosa */
+  .k-sheet-fondo{position:fixed;inset:0;z-index:159;background:rgba(2,4,10,.5);animation:fade .22s both;}
+
+  .k-pop.k-sheet{left:0 !important;right:0 !important;top:auto !important;bottom:0 !important;width:auto !important;max-width:none;min-width:0;
+    max-height:72vh;border-radius:24px 24px 0 0;border-bottom:0;padding:8px 10px calc(14px + var(--safe-bottom,0px));
+    animation:sheetIn .38s var(--ease) backwards;}
+  .k-pop.k-sheet .item{padding:14px 12px;font-size:max(15px,calc(15px*var(--fs,1)));border-radius:12px;}
+
+  .overlay.hoja,#action-modal{align-items:flex-end;justify-content:center;padding:0;}
+  .overlay.hoja .modal,#action-modal .modal{margin:auto 0 0;max-width:none;width:100%;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;border-bottom:0;
+    padding:10px 20px calc(18px + var(--safe-bottom,0px));animation:sheetIn .4s var(--ease) backwards;}
+  .overlay.hoja.saliendo .modal,.overlay.hoja.saliendo > *{animation:hojaOut .22s var(--ease) both;}
+  #action-modal .modal .sheet button,.overlay.hoja .modal-actions .btn{min-height:48px;}
+}
+:root[data-mov="off"] .k-pop.k-sheet,:root[data-mov="off"] .overlay.hoja .modal,:root[data-mov="off"] #action-modal .modal,:root[data-mov="off"] .k-sheet-fondo{animation:none !important;}
