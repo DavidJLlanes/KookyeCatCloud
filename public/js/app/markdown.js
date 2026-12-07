@@ -192,13 +192,10 @@ function icon(name, cls) {
 const show = (id) => { $(id).hidden = false; };
 const hide = (id) => { $(id).hidden = true; };
 
-let toastTimer = null;
 function showToast(msg) {
-  const host = $('toast-host');
-  host.textContent = '';
-  host.appendChild(el('div', 'toast', msg));
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { const t = host.firstElementChild; if (t && window.KccMov) KccMov.sale(t, 230); else host.textContent = ''; }, 3000);
+  const t = el('div', 'toast', msg);
+  if (window.KccPila) KccPila.agrega(t, 3000);
+  else { const host = $('toast-host'); host.textContent = ''; host.appendChild(t); setTimeout(() => t.remove(), 3000); }
 }
 
 async function errorOf(res, fallback) {

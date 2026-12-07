@@ -4,14 +4,12 @@
 (function () {
   if (!window.K) return;
   K.toastAccion = (texto, etiqueta, fn, ms) => {
-    const host = document.getElementById('toast-host'); if (!host) return;
-    host.textContent = '';
     const t = el('div', 'toast con-accion'); t.append(el('span', null, texto));
     const b = el('button', 'toast-btn', etiqueta); b.type = 'button';
-    b.addEventListener('click', async () => { b.disabled = true; clearTimeout(K._toastAccionT); try { await fn(); } catch (e) { K.fail ? K.fail(e) : K.toast('No se pudo deshacer'); } if (window.KccMov) KccMov.sale(t, 200); else t.remove(); });
-    t.append(b); host.appendChild(t);
-    clearTimeout(K._toastAccionT);
-    K._toastAccionT = setTimeout(() => { if (t.isConnected) { if (window.KccMov) KccMov.sale(t, 230); else t.remove(); } }, ms || 8000);
+    b.addEventListener('click', async () => { b.disabled = true; try { await fn(); } catch (e) { K.fail ? K.fail(e) : K.toast('No se pudo deshacer'); } if (window.KccPila) KccPila.cierra(t); else t.remove(); });
+    t.append(b);
+    if (window.KccPila) KccPila.agrega(t, ms || 8000);
+    else { const host = document.getElementById('toast-host'); if (!host) return; host.textContent = ''; host.appendChild(t); setTimeout(() => t.remove(), ms || 8000); }
   };
   const padre = (rel) => String(rel).replace(/^\/+/, '').split('/').slice(0, -1).join('/');
   K.deshaceArchivos = (items, texto) => {

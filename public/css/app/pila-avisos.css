@@ -1,0 +1,11 @@
+/* Pila de avisos: el contenedor fija la posición y los avisos se apilan en la misma celda (solo transform y opacity). */
+#toast-host{position:fixed;left:0;right:0;bottom:calc(112px + var(--safe-bottom));z-index:200;display:grid;justify-items:center;align-items:end;pointer-events:none;padding:0 12px;}
+@media (min-width:821px){#toast-host{bottom:36px;}}
+#toast-host .toast{position:relative;left:auto;bottom:auto;grid-area:1/1;max-width:min(92vw,520px);pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;
+  transform:translate3d(var(--dx,0px),calc(var(--y,0px) + var(--dy,0px)),0) scale(var(--s,1));transform-origin:50% 100%;
+  transition:transform .38s var(--ease),opacity .25s var(--ease);animation:avisoIn .4s var(--ease) both;}
+#toast-host .toast.arrastrando{transition:none;cursor:grabbing;}
+#toast-host .toast.oculto{opacity:0;pointer-events:none;}
+#toast-host .toast.saliendo{animation:none;opacity:0;pointer-events:none;}
+@keyframes avisoIn{from{opacity:0;transform:translate3d(0,calc(var(--y,0px) + 24px),0) scale(.94);}}
+:root[data-mov="off"] #toast-host .toast{transition:none;animation:none;}
