@@ -142,7 +142,7 @@ async function deleteSelected() {
   if (!await K.confirmaBorrado([{ type: 'file', ref: item.rel }], `Se enviará ${what} «${item.name}» a la papelera.`, { ok: 'A la papelera' })) return;
   try {
     const res = await api(BASE + '/api/files?path=' + qs(item.rel), { method: 'DELETE' });
-    if (res.ok) { showToast('En la papelera. Puedes restaurarlo desde ahí.'); refresh(); }
+    if (res.ok) { if (K.deshaceArchivos) K.deshaceArchivos([item]); else showToast('En la papelera. Puedes restaurarlo desde ahí.'); refresh(); }
     else showToast(await errorOf(res, 'No se pudo eliminar'));
   } catch { showToast('Error de conexión'); }
 }

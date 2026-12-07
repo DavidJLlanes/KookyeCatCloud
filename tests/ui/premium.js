@@ -14,7 +14,7 @@ const { chromium } = require('playwright'); const B = process.env.UI_URL || 'htt
     // 2) esqueleto: una petición lenta a una sección vacía lo enseña y luego lo quita
     await page.route('**/api/calendar/**', async r => { await new Promise(x => setTimeout(x, 900)); r.continue(); });
     await page.evaluate(() => { const v = document.querySelector('#view-calendar'); if (v) v.textContent = ''; switchTab('calendar'); fetch('/api/calendar/eventos-inexistentes').catch(() => {}); });
-    await page.waitForTimeout(550);
+    await page.waitForTimeout(450);
     const esq = await page.evaluate(() => !!document.querySelector('.m-skel')); if (!esq) f.push(nom + ' no sale el esqueleto');
     await page.waitForTimeout(1200);
     const esq2 = await page.evaluate(() => !!document.querySelector('.m-skel')); if (esq2) f.push(nom + ' el esqueleto no se quita');
@@ -42,6 +42,31 @@ const { chromium } = require('playwright'); const B = process.env.UI_URL || 'htt
       const t = (type, x) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y: 400 }] });
       await t('touchStart', 6); for (const x of [20, 50, 90, 130]) await t('touchMove', x); await t('touchEnd', 130); await page.waitForTimeout(600);
       if (await page.evaluate(() => !!document.querySelector('.overlay:not([hidden]):not(.saliendo)'))) f.push('movil gesto de volver no cierra el diálogo');
+    }
+
+    // 8) deshacer: borra un archivo por la API y lo recupera con el aviso
+    {
+      await page.evaluate(async () => { const fd = new FormData(); fd.append('files', new Blob(['hola'], { type: 'text/plain' }), 'deshaz.txt'); await fetch('/api/upload?path=', { method: 'POST', body: fd }); });
+      const ex = await page.evaluate(async () => (await (await fetch('/api/files?path=')).json()).items?.some(i => i.name === 'deshaz.txt'));
+      if (ex) {
+        await page.evaluate(async () => { await fetch('/api/files?path=' + encodeURIComponent('deshaz.txt'), { method: 'DELETE' }); K.deshaceArchivos([{ rel: 'deshaz.txt', name: 'deshaz.txt' }]); });
+        await page.waitForTimeout(400); await page.locator('.toast-btn').click(); await page.waitForTimeout(900);
+        const vuelve = await page.evaluate(async () => (await (await fetch('/api/files?path=')).json()).items?.some(i => i.name === 'deshaz.txt'));
+        if (!vuelve) f.push(nom + ' deshacer no restaura el archivo');
+      } else f.push(nom + ' (aviso) no se pudo preparar el archivo de prueba');
+    }
+    // 9) aviso con check y fundido de imágenes
+    await page.evaluate(() => K.toast('Guardado')); await page.waitForTimeout(300);
+    if (!(await page.evaluate(() => !!document.querySelector('.toast .t-ico.bien')))) f.push(nom + ' sin check en el aviso');
+    // 10) tirar para actualizar (solo móvil)
+    if (nom === 'movil') {
+      await page.evaluate(() => { switchTab('shopping'); window.scrollTo(0, 0); }); await page.waitForTimeout(900);
+      const cdp2 = await ctx.newCDPSession(page);
+      const t2 = (type, y) => cdp2.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: 200, y }] });
+      await t2('touchStart', 500); for (const y of [530, 570, 610, 650]) await t2('touchMove', y);
+      const hay = await page.evaluate(() => !!document.querySelector('.m-refresco'));
+      await t2('touchEnd', 650); await page.waitForTimeout(300);
+      if (!hay) f.push('movil no aparece el indicador de tirar para actualizar');
     }
     await ctx.close();
   }

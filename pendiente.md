@@ -108,3 +108,5 @@ Ideas y tareas por hacer en KookyeCatCloud. Marca con `[x]` lo que se vaya compl
 - [ ] El PDF del servidor es siempre A4 (vertical u horizontal); no hay opción de otro tamaño ni portada. Las imágenes de notas máximo 30 por PDF.
 - [ ] Reordenar arrastrando (compra, notas, marcadores) y deslizar filas para actuar: requieren guardar un orden manual en cada módulo (hoy no existe).
 - [ ] Confeti al completar una lista de la compra: la compra no tiene lista de tareas que completar.
+- [ ] «Deshacer» solo cubre archivos; notas (borrado definitivo), contactos, prompts y pagos no tienen aún restauración inmediata.
+- [ ] Escritura optimista (marcar/guardar al instante y corregir si falla) y transición de tarjeta a ficha: cambios por módulo.

@@ -122,6 +122,7 @@ async function bulkDelete() {
     const res = await post(BASE + '/api/batch', { op: 'delete', paths: items.map(i => i.rel) });
     const data = await res.json();
     reportBatch(data, 'movido a la papelera', 'movidos a la papelera');
+    if (res.ok && K.deshaceArchivos && !(data && data.errors && data.errors.length)) K.deshaceArchivos(items);
     exitSelectMode();
     refresh();
   } catch { showToast('Error de conexión'); }
