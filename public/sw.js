@@ -25,6 +25,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = new URL(e.request.url);
   if (url.origin !== self.location.origin) return;
+  // El manifiesto siempre de la red: si Chrome lo lee de la caché al instalar, la app nace con atajos antiguos
+  if (url.pathname === BASE + '/manifest.json') return;
   // Rutas dinámicas que nunca se cachean: API, feed iCal, WebDAV y páginas públicas de enlaces
   if (['/api/', '/ical/', '/dav/', '/s/', '/u/', '/audio/'].some(p => url.pathname.startsWith(BASE + p))) return;
 
