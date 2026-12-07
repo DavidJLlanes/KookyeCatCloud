@@ -5,7 +5,7 @@
 .pr-rail{position:sticky;top:calc(var(--header-h) + var(--safe-top) + 14px);max-height:calc(100dvh - var(--header-h) - 40px);
   overflow:auto;padding-right:4px;display:flex;flex-direction:column;gap:14px;}
 .pr-sec{border:1px solid var(--line);border-radius:18px;padding:12px;background:var(--glass);}
-.pr-sec h4{margin:2px 4px 8px;font-size:calc(10.5px*var(--fs,1));font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);
+.pr-sec h4{margin:2px 4px 8px;font-size:calc(12px*var(--fs,1));font-weight:750;letter-spacing:.11em;text-transform:uppercase;color:var(--faint);
   display:flex;align-items:center;justify-content:space-between;}
 .pr-sec h4 button{border:none;background:none;color:var(--muted);cursor:pointer;padding:3px;border-radius:7px;line-height:0;}
 .pr-sec h4 button:hover{background:var(--glass-2);color:var(--text);}
@@ -17,7 +17,7 @@
 .pr-link .em{width:20px;text-align:center;flex-shrink:0;font-size:calc(15px*var(--fs,1));line-height:1;}
 .pr-link .em .ico{width:17px;height:17px;}
 .pr-link .nm{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.pr-link .n{font-size:calc(11.5px*var(--fs,1));color:var(--faint);font-variant-numeric:tabular-nums;}
+.pr-link .n{font-size:calc(12px*var(--fs,1));color:var(--faint);font-variant-numeric:tabular-nums;}
 .pr-link .more{opacity:0;border:none;background:none;color:var(--muted);cursor:pointer;padding:2px;border-radius:6px;line-height:0;}
 .pr-link:hover .more{opacity:1;}
 @media (hover:none){.pr-link .more{opacity:1;}}
@@ -41,11 +41,11 @@
 .pr-card:hover .pr-cover img{transform:scale(1.06);}
 .pr-cover .ph{position:absolute;inset:0;display:grid;place-items:center;color:color-mix(in srgb,var(--ink) 22%,transparent);}
 .pr-cover .ph .ico{width:46px;height:46px;stroke-width:1.4;}
-.pr-cover .nimg{position:absolute;right:9px;bottom:9px;padding:2px 8px;border-radius:99px;font-size:calc(11px*var(--fs,1));font-weight:700;
+.pr-cover .nimg{position:absolute;right:9px;bottom:9px;padding:2px 8px;border-radius:99px;font-size:calc(12px*var(--fs,1));font-weight:700;
   background:rgba(2,4,10,.65);backdrop-filter:blur(6px);display:flex;align-items:center;gap:5px;}
 .pr-cover .nimg .ico{width:12px;height:12px;}
 .pr-badges{position:absolute;left:9px;top:11px;display:flex;gap:5px;}
-.pr-badge{padding:2px 8px;border-radius:99px;font-size:calc(10.5px*var(--fs,1));font-weight:750;letter-spacing:.04em;text-transform:uppercase;
+.pr-badge{padding:2px 8px;border-radius:99px;font-size:calc(12px*var(--fs,1));font-weight:750;letter-spacing:.04em;text-transform:uppercase;
   background:rgba(2,4,10,.65);backdrop-filter:blur(6px);}
 .pr-badge.final{color:#6ee7b7;} .pr-badge.probando{color:#fcd34d;} .pr-badge.borrador{color:#cbd5e1;} .pr-badge.archivado{color:#94a3b8;}
 .pr-fav{position:absolute;right:8px;top:9px;width:32px;height:32px;border-radius:50%;border:none;display:grid;place-items:center;cursor:pointer;
@@ -65,7 +65,7 @@
 .pr-snip{margin:0;font-size:calc(12.8px*var(--fs,1));color:var(--muted);line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;
   word-break:break-word;}
 .pr-snip .var{color:var(--b3);font-weight:600;}
-.pr-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;font-size:calc(11.5px*var(--fs,1));color:var(--faint);}
+.pr-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px;font-size:calc(12px*var(--fs,1));color:var(--faint);}
 .pr-foot .pr-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px 8px;flex:1 1 auto;min-width:0;}
 .pr-foot .model,.pr-foot .k-vchip{display:inline-block;line-height:1.5;padding:2px 8px;border-radius:7px;background:var(--glass-2);color:var(--muted);font-weight:650;
   flex:0 1 auto;min-width:0;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
@@ -129,7 +129,7 @@
 .pd-meta .ico{width:14px;height:14px;}
 .pd-blk{border-radius:14px;border:1px solid var(--line);background:var(--field);overflow:hidden;}
 .pd-blk > header{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 8px 14px;border-bottom:1px solid var(--line);
-  font-size:calc(10.5px*var(--fs,1));font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);}
+  font-size:calc(12px*var(--fs,1));font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);}
 .pd-blk pre{margin:0;padding:14px;white-space:pre-wrap;word-break:break-word;font:inherit;font-size:calc(14px*var(--fs,1));line-height:1.65;max-height:340px;overflow:auto;}
 .pd-blk pre .var,.pd-blk .var{background:color-mix(in srgb,var(--b3) 18%,transparent);color:var(--b3);border-radius:5px;padding:0 4px;font-weight:600;}
 .pd-blk.neg{border-color:rgba(251,92,116,.3);} .pd-blk.neg > header{color:#fda4af;}
@@ -176,9 +176,9 @@
 .pe-img .tools button:hover{background:color-mix(in srgb,var(--ink) 34%,transparent);}
 .pe-img .tools .ico{width:14px;height:14px;}
 .pe-img.over{outline:2px dashed var(--b1);}
-.pe-img.up{display:grid;place-items:center;font-size:calc(11px*var(--fs,1));color:var(--muted);cursor:default;}
+.pe-img.up{display:grid;place-items:center;font-size:calc(12px*var(--fs,1));color:var(--muted);cursor:default;}
 .pe-add{aspect-ratio:1;border-radius:12px;border:2px dashed var(--line-2);background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center;
-  font:inherit;font-size:calc(11.5px*var(--fs,1));text-align:center;padding:6px;transition:.15s;}
+  font:inherit;font-size:calc(12px*var(--fs,1));text-align:center;padding:6px;transition:.15s;}
 .pe-add:hover,.pe-add.drag{border-color:var(--b1);color:var(--text);background:var(--brand-soft);}
 .pe-add .ico{width:22px;height:22px;display:block;margin:0 auto 4px;}
 .pe-params{display:flex;flex-direction:column;gap:6px;}
@@ -248,3 +248,5 @@
   .pr-grid[data-columns="3"] .pr-copy{width:100%;justify-content:center;}
 }
 
+/* Variables {{así}}: en los temas claros el cian no llega a contraste; se usa el color de texto del acento */
+:root:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"]) :is(.pr-snip .var,.pd-blk .var){color:var(--accent-text);}

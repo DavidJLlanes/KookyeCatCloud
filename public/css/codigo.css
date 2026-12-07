@@ -13,10 +13,10 @@
 .cd-card:hover,.cd-card:focus-visible{border-color:var(--accent-line);transform:translateY(-2px);outline:none;}
 .cd-card header{display:flex;gap:8px;align-items:center;justify-content:space-between;}
 .cd-card header strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.cd-lang{flex:none;font-size:calc(11px*var(--fs,1));padding:2px 8px;border-radius:99px;background:var(--brand-soft);color:var(--accent-text);font-weight:700;}
+.cd-lang{flex:none;font-size:calc(12px*var(--fs,1));padding:2px 8px;border-radius:99px;background:var(--brand-soft);color:var(--accent-text);font-weight:700;}
 .cd-mini{margin:0;padding:8px 10px;border-radius:10px;font:calc(12px*var(--fs,1))/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;max-height:calc(4.7em*var(--fs,1));white-space:pre;}
 .cd-card footer{display:flex;gap:8px;align-items:center;flex-wrap:wrap;}
-.cd-tag{font-size:calc(11px*var(--fs,1));color:var(--muted);}
+.cd-tag{font-size:calc(12px*var(--fs,1));color:var(--muted);}
 .cd-empty{grid-column:1/-1;text-align:center;padding:48px 16px;border:1px dashed var(--line);border-radius:18px;}
 .cd-empty-i{font:700 calc(40px*var(--fs,1)) ui-monospace,monospace;color:var(--accent-text);margin-bottom:6px;}
 /* Editor */
@@ -105,7 +105,7 @@
 .cd-fila.sel{background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--accent-line);}
 .cd-nodo{flex:1;min-width:0;display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--text);font:inherit;font-size:calc(14px*var(--fs,1));padding:9px 6px;cursor:pointer;text-align:left;min-height:40px;}
 .cd-nodo svg{flex:none;width:16px;height:16px;}
-.cd-caret{width:10px;flex:none;color:var(--muted);font-size:calc(11px*var(--fs,1));}
+.cd-caret{width:10px;flex:none;color:var(--muted);font-size:calc(12px*var(--fs,1));}
 .cd-nom{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 .cd-sz{flex:none;}
 .cd-mas{flex:none;min-width:34px;min-height:34px;padding:0;}
@@ -134,7 +134,7 @@
 .cd-cl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;max-height:200px;overflow:auto;}
 .cd-cb{width:100%;display:flex;gap:8px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:10px;background:var(--glass);color:var(--text);font:inherit;padding:8px 10px;cursor:pointer;min-height:40px;}
 .cd-cb span:last-child{overflow-wrap:anywhere;}
-.cd-st{flex:none;font-size:calc(11px*var(--fs,1));font-weight:700;padding:2px 8px;border-radius:99px;}
+.cd-st{flex:none;font-size:calc(12px*var(--fs,1));font-weight:700;padding:2px 8px;border-radius:99px;}
 .cd-st.nuevo{background:rgba(74,222,128,.2);color:#4ade80;}
 .cd-st.borrado{background:rgba(248,113,113,.2);color:#f87171;}
 .cd-st.cambiado{background:rgba(250,204,21,.2);color:#facc15;}
@@ -180,7 +180,7 @@
 .tr-modos{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
 .tr-modo{display:flex;flex-direction:column;gap:2px;align-items:flex-start;text-align:left;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--glass);color:var(--text);cursor:pointer;font:inherit;}
 .tr-modo.on{border-color:var(--accent);background:var(--brand-soft);box-shadow:inset 0 0 0 1px var(--accent-line);}
-.tr-modo small{font-size:calc(11px*var(--fs,1));}
+.tr-modo small{font-size:calc(12px*var(--fs,1));}
 .tr-form select,.tr-form input{width:100%;min-width:0;}
 .tr-campos{display:flex;flex-direction:column;gap:8px;}
 .tr-previa{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;font-size:calc(13px*var(--fs,1));}
@@ -208,7 +208,7 @@
 .cd-vinc-lista:empty{display:none;}
 .cd-vinc-fila{display:flex;align-items:center;gap:8px;padding:6px 6px 6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--glass);}
 .cd-vinc-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(13.5px*var(--fs,1));font-weight:600;}
-.cd-vinc-s{flex-shrink:0;font-size:calc(11.5px*var(--fs,1));color:var(--faint);}
+.cd-vinc-s{flex-shrink:0;font-size:calc(12px*var(--fs,1));color:var(--faint);}
 .cd-vinc-vacio{margin:8px 0 0;font-size:calc(12.5px*var(--fs,1));color:var(--faint);line-height:1.5;}
 
 .cd-chips .k-vchip{max-width:100%;}

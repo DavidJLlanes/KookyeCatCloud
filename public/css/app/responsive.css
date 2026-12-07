@@ -21,7 +21,7 @@
   .lb-tools .icon-btn{width:44px;height:44px;}
   .lb-tools .cerrar{width:48px;height:48px;}
   .lb-title b{font-size:calc(13.5px*var(--fs,1));}
-  .lb-title span{font-size:calc(11px*var(--fs,1));}
+  .lb-title span{font-size:calc(12px*var(--fs,1));}
   .lb-exif{left:calc(12px + var(--safe-left));right:calc(12px + var(--safe-right));
     width:auto;top:auto;bottom:calc(12px + var(--safe-bottom));max-height:62%;}
   .view-head h2{font-size:calc(19px*var(--fs,1));}
@@ -40,7 +40,7 @@
   .selbar{width:calc(100% - 20px);bottom:calc(var(--mobilenav-h, 72px) + 10px + var(--safe-bottom));
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;overflow:visible;max-height:46dvh;overflow-y:auto;}
   .selbar .n{grid-column:1 / -1;margin:0;padding:2px 44px 2px 4px;font-size:calc(14px*var(--fs,1));align-self:center;}
-  .selbar .btn{flex-direction:column;gap:3px;min-height:48px;padding:8px 2px;font-size:calc(11.5px*var(--fs,1));line-height:1.15;border-radius:14px;}
+  .selbar .btn{flex-direction:column;gap:3px;min-height:48px;padding:8px 2px;font-size:calc(12px*var(--fs,1));line-height:1.15;border-radius:14px;}
   .selbar .btn .ico{width:21px;height:21px;}
   .selbar .btn .lbl{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
   .selbar #sel-cancel{position:absolute;top:6px;right:6px;min-height:40px;width:40px;padding:0;}
@@ -48,7 +48,7 @@
   body .pr-selbar{width:calc(100% - 20px);max-width:none;bottom:calc(var(--mobilenav-h, 72px) + 10px + var(--safe-bottom));
     display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:10px;overflow:visible;max-height:46dvh;overflow-y:auto;}
   body .pr-selbar .n{grid-column:1 / -1;padding:2px 44px 2px 4px;font-size:calc(14px*var(--fs,1));}
-  body .pr-selbar .btn{flex-direction:column;gap:3px;min-height:54px;padding:8px 2px;font-size:calc(11.5px*var(--fs,1));line-height:1.15;border-radius:14px;}
+  body .pr-selbar .btn{flex-direction:column;gap:3px;min-height:54px;padding:8px 2px;font-size:calc(12px*var(--fs,1));line-height:1.15;border-radius:14px;}
   body .pr-selbar .btn .ico{width:21px;height:21px;}
   body .pr-selbar .btn.ghost{position:absolute;top:6px;right:6px;min-height:40px;width:40px;padding:0;}
   body .ct-selbar .btn,body .notes-selbar .btn{min-height:44px;padding:8px 14px;}

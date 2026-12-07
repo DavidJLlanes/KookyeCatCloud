@@ -1,0 +1,10 @@
+/* Ajustes de contraste para los temas claros (Alba, Claro clásico, Piedra): superficies y colores que en origen estaban
+   pensados para fondo oscuro. Se carga después de premium.css. Si algo nuevo usa colores fijos oscuros, se corrige aquí.
+   Sin anidado CSS: así funciona también en navegadores algo antiguos. */
+:root:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"]) .stat{background:var(--glass-2);}
+:root:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"]) .copias-alerta{color:#7a4b00;background:rgba(245,158,11,.14);}
+:root:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"]) .copias-alerta.error{color:#9b1c1c;background:rgba(220,38,38,.1);}
+:root:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"]) .dav-url{background:var(--glass-2);}
+:root:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"]) :is(.dav-url code,.nb-c code){color:var(--accent-text);}
+:root:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"]) .md code{background:var(--glass-2);}
+:root:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"]) .md-code{background:var(--glass);}

@@ -12,7 +12,7 @@
   font:inherit;font-size:calc(14px*var(--fs,1));text-align:left;cursor:pointer;}
 .k-vf-op:first-child{border-top:0;}
 .k-vf-op span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
-.k-vf-op small{flex:none;color:var(--faint);font-size:calc(11.5px*var(--fs,1));}
+.k-vf-op small{flex:none;color:var(--faint);font-size:calc(12px*var(--fs,1));}
 .k-vf-op:hover,.k-vf-op.on{background:var(--brand-soft);}
 
 .k-vf-aviso{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:0 4px;font-size:calc(12.5px*var(--fs,1));color:var(--muted);}

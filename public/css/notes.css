@@ -32,7 +32,7 @@
 .nb-block[data-t="quote"] > .nb-c{border-left:3px solid var(--b1);padding-left:14px;color:var(--muted);font-style:italic;}
 .nb-block[data-t="code"] > .nb-c{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:calc(13.5px*var(--fs,1));background:rgba(4,7,15,.65);
   border:1px solid var(--line);border-radius:12px;padding:14px 16px;white-space:pre-wrap;line-height:1.6;tab-size:2;}
-.nb-block[data-t="code"]::after{content:'código';position:absolute;right:12px;top:6px;font-size:calc(10px*var(--fs,1));letter-spacing:.1em;text-transform:uppercase;color:var(--faint);pointer-events:none;}
+.nb-block[data-t="code"]::after{content:'código';position:absolute;right:12px;top:6px;font-size:calc(12px*var(--fs,1));letter-spacing:.1em;text-transform:uppercase;color:var(--faint);pointer-events:none;}
 .nb-block[data-t="divider"] hr{border:none;height:1px;background:var(--line-2);margin:12px 0;}
 .nb-block[data-t="callout"]{--c:#3b82f6;grid-template-columns:auto 1fr;gap:10px;padding:12px 14px;margin:6px 0;border-radius:14px;
   background:color-mix(in srgb,var(--c) 12%,transparent);border:1px solid color-mix(in srgb,var(--c) 32%,transparent);}
@@ -73,7 +73,7 @@
 .nb-block[data-t="table"] > .nb-c{grid-column:1;grid-row:2;padding:0;}
 .nb-tbl-tools{position:relative;z-index:3;display:inline-flex;gap:2px;margin:0 0 4px;opacity:0;transition:opacity .15s;transform:translateY(-4px);}
 .nb-block[data-t="table"]:hover .nb-tbl-tools,.nb-block[data-t="table"]:focus-within .nb-tbl-tools{opacity:1;}
-.nb-tbl-tools button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:calc(11.5px*var(--fs,1));padding:2px 8px;border-radius:7px;cursor:pointer;}
+.nb-tbl-tools button{border:1px solid var(--line);background:var(--surface);color:var(--muted);font:inherit;font-size:calc(12px*var(--fs,1));padding:2px 8px;border-radius:7px;cursor:pointer;}
 .nb-tbl-tools button:hover{color:var(--text);background:var(--surface-3);}
 .nb-table-wrap{overflow-x:auto;margin:22px 0 6px;border-radius:12px;border:1px solid var(--line);}
 .nb-table{border-collapse:collapse;width:100%;min-width:420px;font-size:.94em;}

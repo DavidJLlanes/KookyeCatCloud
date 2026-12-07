@@ -113,3 +113,4 @@ Ideas y tareas por hacer en KookyeCatCloud. Marca con `[x]` lo que se vaya compl
 - [ ] Precarga al acercar el dedo, escritura optimista y modo sin conexión de Notas/Calendario con indicador de sincronización: sin hacer.
 - [ ] Hojas inferiores: los selectores de fecha y los formularios con varios campos siguen como ventana.
 - [ ] Inicio no está en la gamificación (no guarda datos propios, solo muestra los de otros módulos).
+- [ ] Auditoría de contraste: quedan textos de 11–11,7 px en HUD de juegos y en tarjetas de Prompts en móvil, y falsos positivos de chips de calendario (color-mix) sin verificar a ojo.

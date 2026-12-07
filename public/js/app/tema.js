@@ -17,7 +17,7 @@ const TEMAS = [
 ];
 // b1 = acento principal; b2 y b3 completan el degradado y las manchas del fondo
 const ACENTOS = [
-  { id: 'electrico', name: 'Eléctrico', b1: '#2f6bff', b2: '#6a5cff', b3: '#22d3ee' },
+  { id: 'electrico', name: 'Eléctrico', b1: '#2c64f2', b2: '#6a5cff', b3: '#22d3ee' },
   { id: 'azul', name: 'Azul', b1: '#4f7cff', b2: '#a855f7', b3: '#22d3ee' },
   { id: 'esmeralda', name: 'Esmeralda', b1: '#10b981', b2: '#22d3ee', b3: '#84cc16' },
   { id: 'violeta', name: 'Violeta', b1: '#8b5cf6', b2: '#d946ef', b3: '#6366f1' },
@@ -72,7 +72,7 @@ function applyAccent(id, persist) {
   // Texto de acento: más oscuro en el claro, más claro en los oscuros (contraste AA)
   root.setProperty('--accent-text', monocromo ? (claro ? '#303431' : '#e8e7e3') : claro ? mezcla('#0f172a', a.b1, .72) : mezcla('#ffffff', a.b1, .55));
   root.setProperty('--accent-line', monocromo ? (claro ? 'rgba(36,38,41,.28)' : 'rgba(232,231,227,.32)') : alpha(a.b1, .4));
-  root.setProperty('--accent-strong', monocromo ? (claro ? '#454946' : '#c3c6c2') : alpha(a.b1, .72));
+  root.setProperty('--accent-strong', monocromo ? (claro ? '#454946' : '#c3c6c2') : claro ? a.b1 : alpha(a.b1, .72));   // en claro, sólido: el texto blanco necesita contraste
   root.setProperty('--glow', monocromo ? 'none' : `0 6px 24px -6px ${alpha(a.b1, .6)}`);
   if (persist) guardaLS('kcc-accent', a.id);
   document.querySelectorAll('.acento').forEach(b => { const on = b.dataset.acento === a.id; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });

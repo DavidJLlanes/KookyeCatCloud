@@ -5,7 +5,7 @@
 .cal-side{position:sticky;top:calc(var(--header-h) + var(--safe-top) + 14px);display:flex;flex-direction:column;gap:16px;
   max-height:calc(100dvh - var(--header-h) - 40px);overflow:auto;}
 .cal-card{border:1px solid var(--line);border-radius:18px;padding:14px;background:var(--glass);}
-.cal-card h4{margin:0 0 10px;font-size:calc(11px*var(--fs,1));font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
+.cal-card h4{margin:0 0 10px;font-size:calc(12px*var(--fs,1));font-weight:750;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);
   display:flex;align-items:center;justify-content:space-between;}
 .cal-main{min-width:0;}
 .cal-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;}
@@ -21,7 +21,7 @@
 .mini-head button{border:none;background:none;color:var(--muted);cursor:pointer;padding:5px;border-radius:8px;line-height:0;}
 .mini-head button:hover{background:var(--glass-2);color:var(--text);}
 .mini-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;text-align:center;}
-.mini-grid .dow{font-size:calc(10px*var(--fs,1));font-weight:700;color:var(--faint);padding:3px 0;text-transform:uppercase;}
+.mini-grid .dow{font-size:calc(12px*var(--fs,1));font-weight:700;color:var(--faint);padding:3px 0;text-transform:uppercase;}
 .mini-grid button{position:relative;aspect-ratio:1;border:none;background:none;color:var(--text);font:inherit;font-size:calc(12px*var(--fs,1));
   border-radius:50%;cursor:pointer;display:grid;place-items:center;}
 .mini-grid button:hover{background:var(--glass-2);}
@@ -60,7 +60,7 @@
 /* Vista mes */
 .cal-month{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--glass);}
 .cal-dows{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--ink) 2.5%,transparent);}
-.cal-dows div{padding:9px 10px;font-size:calc(11px*var(--fs,1));font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);}
+.cal-dows div{padding:9px 10px;font-size:calc(12px*var(--fs,1));font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);}
 .cal-weeks{display:grid;grid-auto-rows:minmax(112px,1fr);}
 .cal-week{position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--line);}
 .cal-week:last-child{border-bottom:none;}
@@ -72,7 +72,7 @@
 .cal-cell.drop{background:var(--brand-soft);box-shadow:inset 0 0 0 2px var(--accent-line);}
 .cal-cell .dn{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:99px;font-size:calc(12.5px*var(--fs,1));font-weight:650;margin:2px 0 3px 2px;}
 .cal-cell.today .dn{background:var(--brand);color:#fff;font-weight:750;}
-.cal-cell .more-ev{font-size:calc(11px*var(--fs,1));font-weight:650;color:var(--muted);padding:1px 6px;border-radius:6px;cursor:pointer;display:inline-block;}
+.cal-cell .more-ev{font-size:calc(12px*var(--fs,1));font-weight:650;color:var(--muted);padding:1px 6px;border-radius:6px;cursor:pointer;display:inline-block;}
 .cal-cell .more-ev:hover{background:var(--glass-2);color:var(--text);}
 .cal-evs{display:flex;flex-direction:column;gap:2px;}
 
@@ -97,16 +97,16 @@
 .tg-head{display:grid;grid-template-columns:56px repeat(var(--cols),minmax(0,1fr));border-bottom:1px solid var(--line);
   background:color-mix(in srgb,var(--ink) 2.5%,transparent);padding-right:11px;}
 .tg-head .dh{padding:9px 6px;text-align:center;border-left:1px solid var(--line);cursor:pointer;}
-.tg-head .dh small{display:block;font-size:calc(10.5px*var(--fs,1));font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);}
+.tg-head .dh small{display:block;font-size:calc(12px*var(--fs,1));font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);}
 .tg-head .dh b{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:99px;font-size:calc(18px*var(--fs,1));font-weight:650;margin-top:2px;}
 .tg-head .dh.today b{background:var(--brand);color:#fff;}
 .tg-head .dh.today small{color:var(--accent-text);}
 .tg-allday{display:grid;grid-template-columns:56px repeat(var(--cols),minmax(0,1fr));border-bottom:1px solid var(--line);padding-right:11px;}
-.tg-allday .lbl{font-size:calc(9.5px*var(--fs,1));color:var(--faint);padding:9px 6px;text-align:right;white-space:nowrap;}
+.tg-allday .lbl{font-size:calc(12px*var(--fs,1));color:var(--faint);padding:9px 6px;text-align:right;white-space:nowrap;}
 .tg-allday .col{border-left:1px solid var(--line);padding:3px;display:flex;flex-direction:column;gap:2px;min-height:30px;}
 .tg-scroll{overflow-y:scroll;flex:1;position:relative;}
 .tg-body{display:grid;grid-template-columns:56px repeat(var(--cols),minmax(0,1fr));position:relative;}
-.tg-hours div{height:var(--hh);font-size:calc(10.5px*var(--fs,1));color:var(--faint);text-align:right;padding-right:8px;transform:translateY(-7px);}
+.tg-hours div{height:var(--hh);font-size:calc(12px*var(--fs,1));color:var(--faint);text-align:right;padding-right:8px;transform:translateY(-7px);}
 .tg-col{position:relative;border-left:1px solid var(--line);height:calc(var(--hh) * 24);cursor:pointer;
   background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--hh) - 1px),var(--line) calc(var(--hh) - 1px),var(--line) var(--hh));}
 .tg-col.today{background-color:color-mix(in srgb,var(--b1) 5%,transparent);}
@@ -114,7 +114,7 @@
   background:color-mix(in srgb,var(--c) 30%,#0b1226);color:#fff;border-left:4px solid var(--c);
   box-shadow:0 2px 8px rgba(0,0,0,.35);transition:filter .12s;user-select:none;min-height:18px;}
 .tg-ev:hover{filter:brightness(1.18);z-index:5;}
-.tg-ev small{display:block;font-weight:500;opacity:.8;font-size:calc(11px*var(--fs,1));}
+.tg-ev small{display:block;font-weight:500;opacity:.8;font-size:calc(12px*var(--fs,1));}
 .tg-ev .rs{position:absolute;left:0;right:0;bottom:0;height:7px;cursor:ns-resize;}
 .tg-ev.ghost{opacity:.65;pointer-events:none;border:1px dashed #fff;}
 .tg-now{position:absolute;left:0;right:0;height:2px;background:#ef4444;z-index:4;pointer-events:none;}
