@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "test": "node tests/smoke.js",
-    "check": "node scripts/comprobar/sintaxis.js && node scripts/comprobar/persistencia.js && node scripts/comprobar/regex.js && eslint .",
+    "check": "node scripts/comprobar/sintaxis.js && node scripts/comprobar/persistencia.js && node scripts/comprobar/regex.js && node scripts/comprobar/tamano.js && eslint .",
     "check:despliegue": "node scripts/comprobar/sintaxis.js && node scripts/comprobar/persistencia.js",
     "lint": "eslint ."
   },

@@ -86,13 +86,13 @@
 .t-sheet{background:linear-gradient(145deg,rgba(52,211,153,.4),rgba(52,211,153,.14));color:#b4f0d8;}
 .t-zip{background:linear-gradient(145deg,rgba(249,115,22,.4),rgba(249,115,22,.14));color:#ffd0ab;}
 .t-other{background:linear-gradient(145deg,rgba(148,163,184,.3),rgba(148,163,184,.1));color:#d4dcec;}
-:root[data-theme="claro"] .t-image{background:linear-gradient(145deg,rgba(124,58,237,.2),rgba(124,58,237,.08));color:#6d28d9;}
-:root[data-theme="claro"] .t-video{background:linear-gradient(145deg,rgba(225,29,72,.18),rgba(225,29,72,.06));color:#be123c;}
-:root[data-theme="claro"] .t-audio{background:linear-gradient(145deg,rgba(217,119,6,.2),rgba(217,119,6,.07));color:#b45309;}
-:root[data-theme="claro"] .t-doc{background:linear-gradient(145deg,rgba(8,145,178,.2),rgba(8,145,178,.07));color:#0e7490;}
-:root[data-theme="claro"] .t-sheet{background:linear-gradient(145deg,rgba(5,150,105,.2),rgba(5,150,105,.07));color:#047857;}
-:root[data-theme="claro"] .t-zip{background:linear-gradient(145deg,rgba(234,88,12,.2),rgba(234,88,12,.07));color:#c2410c;}
-:root[data-theme="claro"] .t-other{background:linear-gradient(145deg,rgba(100,116,139,.2),rgba(100,116,139,.07));color:#334155;}
+:root:is([data-theme="claro"],[data-theme="alba"]) .t-image{background:linear-gradient(145deg,rgba(124,58,237,.2),rgba(124,58,237,.08));color:#6d28d9;}
+:root:is([data-theme="claro"],[data-theme="alba"]) .t-video{background:linear-gradient(145deg,rgba(225,29,72,.18),rgba(225,29,72,.06));color:#be123c;}
+:root:is([data-theme="claro"],[data-theme="alba"]) .t-audio{background:linear-gradient(145deg,rgba(217,119,6,.2),rgba(217,119,6,.07));color:#b45309;}
+:root:is([data-theme="claro"],[data-theme="alba"]) .t-doc{background:linear-gradient(145deg,rgba(8,145,178,.2),rgba(8,145,178,.07));color:#0e7490;}
+:root:is([data-theme="claro"],[data-theme="alba"]) .t-sheet{background:linear-gradient(145deg,rgba(5,150,105,.2),rgba(5,150,105,.07));color:#047857;}
+:root:is([data-theme="claro"],[data-theme="alba"]) .t-zip{background:linear-gradient(145deg,rgba(234,88,12,.2),rgba(234,88,12,.07));color:#c2410c;}
+:root:is([data-theme="claro"],[data-theme="alba"]) .t-other{background:linear-gradient(145deg,rgba(100,116,139,.2),rgba(100,116,139,.07));color:#334155;}
 .badge-file svg{width:22px;height:22px;stroke-width:1.9;}
 .grid .badge-file svg{width:30px;height:30px;}
 

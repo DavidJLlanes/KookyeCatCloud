@@ -6,15 +6,18 @@
    (CSS: :root[data-theme=…]); el acento escribe --b1…--b3 y sus derivados.
 --------------------------------------------------------------- */
 const TEMAS = [
+  { id: 'kookye', name: 'Kookye', desc: 'Negro profundo y azul eléctrico (predeterminado)', sw: ['#04060b', '#0f1522', '#eef2ff'] },
+  { id: 'alba', name: 'Alba', desc: 'Claro y luminoso, de tonos fríos', sw: ['#f4f6fa', '#ffffff', '#0b1220'] },
   { id: 'grafito', name: 'Grafito', desc: 'Neutro y sobrio', sw: ['#0b0d12', '#191d27', '#e9ecf3'] },
   { id: 'oscuro', name: 'Océano', desc: 'Oscuro con tono azulado', sw: ['#070b16', '#16203a', '#eaf0ff'] },
-  { id: 'claro', name: 'Claro', desc: 'Fondo claro para el día', sw: ['#f2f4f9', '#ffffff', '#0f172a'] },
+  { id: 'claro', name: 'Claro clásico', desc: 'Fondo claro azulado', sw: ['#f2f4f9', '#ffffff', '#0f172a'] },
   { id: 'monocromo-oscuro', name: 'Carbón', desc: 'Marfil sobre grafito, sin degradados', sw: ['#151719', '#292c2e', '#e8e7e3'] },
   { id: 'monocromo-claro', name: 'Piedra', desc: 'Antracita sobre marfil, sin degradados', sw: ['#f1f0ec', '#e4e3de', '#242629'] },
   { id: 'auto', name: 'Automático', desc: 'Sigue el modo del sistema', sw: null },
 ];
 // b1 = acento principal; b2 y b3 completan el degradado y las manchas del fondo
 const ACENTOS = [
+  { id: 'electrico', name: 'Eléctrico', b1: '#2f6bff', b2: '#6a5cff', b3: '#22d3ee' },
   { id: 'azul', name: 'Azul', b1: '#4f7cff', b2: '#a855f7', b3: '#22d3ee' },
   { id: 'esmeralda', name: 'Esmeralda', b1: '#10b981', b2: '#22d3ee', b3: '#84cc16' },
   { id: 'violeta', name: 'Violeta', b1: '#8b5cf6', b2: '#d946ef', b3: '#6366f1' },
@@ -37,21 +40,21 @@ function temaElegido() {
   const v = leeLS('kcc-theme');
   if (v) return v;
   const old = leeLS('fc-tint');
-  return old && MIGRA_TINT[old] ? MIGRA_TINT[old][0] : 'grafito';
+  return old && MIGRA_TINT[old] ? MIGRA_TINT[old][0] : 'kookye';
 }
 function acentoElegido() {
   const v = leeLS('kcc-accent');
   if (v) return v;
   const old = leeLS('fc-tint');
-  return old && MIGRA_TINT[old] ? MIGRA_TINT[old][1] : 'azul';
+  return old && MIGRA_TINT[old] ? MIGRA_TINT[old][1] : 'electrico';
 }
 // Tema efectivo: «auto» se resuelve con el modo del sistema
-const temaEfectivo = (id) => (id === 'auto' ? (esClaroSistema() ? 'claro' : 'grafito') : (TEMAS.some(t => t.id === id) ? id : 'grafito'));
+const temaEfectivo = (id) => (id === 'auto' ? (esClaroSistema() ? 'alba' : 'kookye') : (TEMAS.some(t => t.id === id) ? id : 'kookye'));
 
 function applyAccent(id, persist) {
   const a = ACENTOS.find(x => x.id === id) || ACENTOS[0];
   const tema = document.documentElement.dataset.theme;
-  const claro = tema === 'claro' || tema === 'monocromo-claro';
+  const claro = tema === 'claro' || tema === 'alba' || tema === 'monocromo-claro';
   const monocromo = tema === 'monocromo-oscuro' || tema === 'monocromo-claro';
   const root = document.documentElement.style;
   // El acceso a IA representa el acento elegido incluso en temas monocromos.
@@ -80,6 +83,8 @@ function applyTheme(id, persist) {
   document.documentElement.dataset.theme = eff;
   if (persist) guardaLS('kcc-theme', id);
   applyAccent(acentoElegido(), false);   // el acento se recalcula para el tema nuevo
+  const mt = document.querySelector('meta[name="theme-color"]');   // barra de estado del móvil a juego
+  if (mt) mt.content = getComputedStyle(document.documentElement).getPropertyValue('--bg-deep').trim() || mt.content;
   document.querySelectorAll('.tema').forEach(b => { const on = b.dataset.tema === id; b.classList.toggle('is-active', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 }
 
@@ -100,7 +105,7 @@ function renderApariencia() {
       const linea2 = el('i', 'tp-linea corta'); linea2.style.background = t.sw[2];
       prev.append(panel, linea, linea2);
     } else {
-      prev.style.background = `linear-gradient(90deg, ${TEMAS[0].sw[0]} 50%, ${TEMAS[2].sw[0]} 50%)`;
+      prev.style.background = `linear-gradient(90deg, ${TEMAS[0].sw[0]} 50%, ${TEMAS[1].sw[0]} 50%)`;
     }
     const info = el('span', 'tema-info');
     info.append(el('b', null, t.name), el('small', null, t.desc));

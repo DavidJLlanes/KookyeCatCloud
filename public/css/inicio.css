@@ -1,0 +1,26 @@
+/* Inicio: resumen del día. Tamaños de letra con var(--fs) como en el resto de la app. */
+#view-inicio{padding-top:22px;padding-bottom:32px;}
+.in-cab{margin:6px 0 18px;}
+.in-saludo{margin:0;font-size:calc(30px*var(--fs,1));line-height:1.15;}
+.in-fecha{margin:4px 0 0;font-size:calc(15px*var(--fs,1));}
+.in-fecha::first-letter{text-transform:uppercase;}
+.in-acciones{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;}
+.in-acc{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;border:1px solid var(--line-2);background:var(--glass);color:var(--text);font:inherit;font-weight:600;font-size:calc(14px*var(--fs,1));cursor:pointer;}
+.in-acc:hover{background:var(--glass-2);border-color:var(--accent-line);}
+.in-acc .ico{width:18px;height:18px;color:var(--accent-text);}
+.in-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;align-items:start;}
+.in-card{padding:18px;}
+.in-card h3{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:calc(16px*var(--fs,1));}
+.in-card h3 .ico{width:18px;height:18px;color:var(--accent-text);}
+.in-mas{margin-left:auto;border:0;background:none;color:var(--accent-text);font:inherit;font-weight:600;font-size:calc(13px*var(--fs,1));cursor:pointer;padding:4px 6px;}
+.in-fila{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 8px;margin:0 -8px;width:calc(100% + 16px);border:0;border-radius:var(--r-sm);background:none;color:var(--text);font:inherit;cursor:pointer;}
+.in-fila:hover{background:var(--glass);}
+.in-fila .in-t{display:grid;min-width:0;}
+.in-fila b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.in-fila small{font-size:calc(12.5px*var(--fs,1));}
+.in-punto{flex:none;width:9px;height:9px;border-radius:50%;}
+.in-vacio{margin:6px 0 2px;font-size:calc(14px*var(--fs,1));}
+.in-progreso{display:flex;gap:10px;}
+.in-dato{flex:1;display:grid;gap:2px;padding:12px;border-radius:var(--r-sm);background:var(--glass);text-align:center;}
+.in-dato b{font-family:var(--font-mono);font-size:calc(22px*var(--fs,1));font-variant-numeric:tabular-nums;}
+@media (max-width:640px){.in-saludo{font-size:calc(26px*var(--fs,1));}.in-rejilla{grid-template-columns:1fr;}}

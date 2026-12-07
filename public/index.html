@@ -67,6 +67,9 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script src="/js/nucleo/tema-inicial.js"></script>
 <script src="/js/nucleo/ime.js"></script>
+<link rel="preload" href="/vendor/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vendor/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/app/fuentes.css">
 <link rel="stylesheet" href="/css/app/tokens.css">
 <link rel="stylesheet" href="/css/app/base.css">
 <link rel="stylesheet" href="/css/app/archivos.css">
@@ -75,6 +78,7 @@
 <link rel="stylesheet" href="/css/app/responsive.css">
 <link rel="stylesheet" href="/css/app/movimiento.css">
 <link rel="stylesheet" href="/css/app/premium.css">
+<link rel="stylesheet" href="/css/inicio.css">
 </head>
 <body>
 <div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
@@ -218,6 +222,7 @@
     <nav class="tabs" id="tabs" aria-label="Secciones">
       <button class="side-search" id="btn-omni" type="button"><svg class="ico"><use href="#i-search"/></svg><span>Buscar en todo</span><kbd>Ctrl K</kbd></button>
       <span class="tabs-label">Espacio</span>
+      <button class="tab" data-view="inicio"><svg class="ico"><use href="#i-home"/></svg><span>Inicio</span></button>
       <button class="tab is-active" data-view="files"><svg class="ico"><use href="#i-folder"/></svg><span>Archivos</span></button>
       <button class="tab" data-view="buscar"><svg class="ico"><use href="#i-search"/></svg><span>Buscar</span></button>
       <button class="tab" data-view="documentos"><svg class="ico"><use href="#i-doc"/></svg><span>Documentos</span></button>
@@ -253,6 +258,7 @@
   </div>
 
   <!-- ---- Vista archivos ---- -->
+  <main class="wrap kcc-view" id="view-inicio" hidden></main>
   <main class="wrap kcc-view" id="view-files">
     <div class="kcc-page files-page">
     <header class="kcc-section-head"><div><h2>Archivos</h2></div><div>
@@ -683,6 +689,7 @@
   <nav class="mobilenav" id="mobilenav">
     <div class="inner">
       <button data-view="calendar"><svg class="ico"><use href="#i-calendar"/></svg>Agenda</button>
+      <button data-view="inicio"><svg class="ico"><use href="#i-home"/></svg>Inicio</button>
       <button class="is-active" data-view="files"><svg class="ico"><use href="#i-folder"/></svg>Archivos</button>
       <button data-view="notes"><svg class="ico"><use href="#i-note"/></svg>Notas</button>
       <button data-view="pizarra"><svg class="ico"><use href="#i-board"/></svg>Pizarra</button>
@@ -1158,6 +1165,8 @@
 <script src="/js/push/index.js"></script>
 <script src="/js/exportar/exportar.js"></script>
 <script src="/js/nucleo/omni.js"></script>
+<script src="/js/inicio/datos.js"></script>
+<script src="/js/inicio/inicio.js"></script>
 <script src="/js/premium/sensaciones.js"></script>
 <script src="/js/premium/confeti.js"></script>
 <script src="/js/premium/contadores.js"></script>

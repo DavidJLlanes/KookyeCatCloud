@@ -85,3 +85,28 @@ img.m-ld-ok{animation:imgEntra .38s cubic-bezier(.2,.8,.3,1) both;}
 :root[data-theme="oscuro"] .btn.primary,:root[data-theme="monocromo-oscuro"] .btn.primary{
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px -6px color-mix(in srgb,var(--accent,#4f7cff) 60%,transparent);}
 :root[data-theme="oscuro"] .modal,:root[data-theme="monocromo-oscuro"] .modal{box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 30px 70px -20px rgba(0,0,0,.75);}
+
+/* Tipografía de marca: Archivo en títulos, JetBrains Mono en cifras y código */
+h1,h2,h3,.card h3,.empty h3,.login-box h1,.modal h2,.modal h3,.k-title,.in-saludo,.in-tit{font-family:var(--font-display);font-weight:700;letter-spacing:-.015em;}
+h1,.login-box h1,.in-saludo{font-weight:800;}
+.stat .n,.gm-ficha b,.st-kpi b,.gms-kpi strong,[data-cuenta]{font-family:var(--font-mono);font-weight:600;letter-spacing:-.02em;}
+code,pre,kbd,samp,.mono{font-family:var(--font-mono);}
+.tab span,.mobilenav button{font-weight:550;}
+
+/* Pulido en todos los temas oscuros y claros (sustituye a las reglas de arriba, que solo cubrían dos) */
+:root:not(:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"],[data-theme="monocromo-oscuro"])) .card{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 2px rgba(0,0,0,.35),0 14px 30px -18px rgba(0,0,0,.65);}
+:root:not(:is([data-theme="claro"],[data-theme="alba"],[data-theme="monocromo-claro"],[data-theme="monocromo-oscuro"])) .btn.primary{
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 6px 16px -6px color-mix(in srgb,var(--b1) 60%,transparent);}
+:root[data-theme="alba"] .card{background:var(--surface);box-shadow:var(--sh-2),inset 0 1px 0 #fff;border-color:var(--line);}
+:root[data-theme="alba"] .btn.primary{box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 18px -8px color-mix(in srgb,var(--b1) 70%,transparent);}
+:root[data-theme="alba"] .modal{box-shadow:var(--sh-3);}
+:root[data-theme="alba"] .toast{box-shadow:var(--sh-3);}
+
+/* Accesibilidad: foco visible con el color de marca y zonas táctiles cómodas */
+:focus-visible{outline:2px solid var(--b1);outline-offset:2px;border-radius:6px;}
+input:focus-visible,select:focus-visible,textarea:focus-visible{outline-offset:0;}
+@media (pointer:coarse){
+  .icon-btn,.btn.icon{min-width:44px;min-height:44px;}
+  .tab,.mobilenav button{min-height:44px;}
+}

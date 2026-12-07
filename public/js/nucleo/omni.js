@@ -18,6 +18,7 @@
     { t: 'Nuevo contacto', s: 'Añadir a la agenda de contactos', i: 'i-contact', f: () => K.contacts.newContact() },
     { t: 'Nuevo evento', s: 'Añadir al calendario', i: 'i-calendar', f: () => K.calendar.newEvent() },
     { t: 'Nueva tarea', s: 'Añadir una tarea al calendario', i: 'i-list-check', f: () => K.calendar.newEvent({ kind: 'task' }) },
+    { t: 'Ir a Inicio', s: 'Resumen del día', i: 'i-home', f: () => switchTab('inicio') },
     { t: 'Ir a Archivos', i: 'i-folder', f: () => switchTab('files') },
     { t: 'Ir a Notas', i: 'i-note', f: () => switchTab('notes') },
     { t: 'Ir a la lista de la compra', i: 'i-cart', f: () => switchTab('shopping') },

@@ -138,6 +138,7 @@ function showApp() {
   reiniciarPinIdle();
   // Viene del "Compartir" de Android o del atajo de la app: se abre directamente el portapapeles
   const ATAJOS = { '#clip': 'clip', '#notas': 'notes', '#compra': 'shopping', '#calendario': 'calendar', '#archivos': 'files', '#pizarra': 'pizarra', '#contactos': 'contacts', '#prompts': 'prompts' };
+  if (!ATAJOS[location.hash]) switchTab('inicio');
   if (ATAJOS[location.hash]) {
     const destino = ATAJOS[location.hash];
     try { history.replaceState(null, '', location.pathname + location.search); } catch { /* sin historial */ }
